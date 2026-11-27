@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Installed agent skills, and the vendored Stageshow kit
+    ".agents/**",
+    "src/components/stageshow/kit/**",
   ]),
 ]);
 

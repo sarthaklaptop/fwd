@@ -55,13 +55,13 @@ export function DocsSidebar() {
     <>
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0">
-        <div className="sticky top-[73px] max-h-[calc(100vh-73px)] overflow-y-auto py-8 pr-4">
+        <div className="sticky top-[68px] max-h-[calc(100vh-68px)] overflow-y-auto py-8 pr-4">
           {sidebarContent}
         </div>
       </aside>
 
       {/* Mobile Toggle */}
-      <div className="lg:hidden sticky top-[73px] z-40 bg-background/80 backdrop-blur-lg border-b border-border">
+      <div className="lg:hidden sticky top-[68px] z-40 bg-background/80 backdrop-blur-lg border-b border-border">
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className="flex items-center gap-2 w-full px-6 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"

@@ -1,0 +1,329 @@
+/* Fwd's landing hero. Every rule nests under .fh. The colors are Fwd's own
+   (src/app/globals.css): a warm cream page, terracotta primary, warm grays,
+   and the dashboard's status pill colors. The stage is transparent: the page
+   is the ground, and the window fades out at its foot into it. */
+.fh {
+  & .ss-stage {
+    --gutter: 32px;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  /* ---- The dashboard: inset top and right, fading out at its foot ---- */
+
+  /* The mask is on a wrapper with room round the window, so its shadow
+     survives on the top and sides; only the foot dissolves */
+  .fh-mask {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(to bottom, #000 60%, transparent 97%);
+  }
+
+  .fh-window {
+    position: absolute;
+    top: var(--gutter);
+    right: var(--gutter);
+    width: 790px;
+    height: 520px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .fh-window .ss-window__body {
+    background: var(--ss-surface);
+  }
+
+  /* Sidebar: the product's mark, Lucide icons as the dashboard draws them,
+     only the active item in words */
+  .fh-side {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 12px;
+    /* A lasting layer, so a late font swap never steps its text */
+    will-change: transform;
+  }
+
+  .fh-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    margin: 2px 0 12px 6px;
+  }
+
+  .fh-brand__tile {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--ss-accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .fh-brand__word {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ss-text-strong);
+  }
+
+  .fh-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 7px;
+  }
+
+  .fh-nav[data-active] {
+    background: var(--ss-accent-soft);
+  }
+
+  .fh-nav__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    color: var(--ss-icon);
+  }
+
+  .fh-nav__icon svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.75;
+  }
+
+  .fh-nav[data-active] .fh-nav__icon {
+    color: var(--ss-accent);
+  }
+
+  .fh-nav__label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ss-accent);
+  }
+
+  /* ---- The Emails page ---- */
+
+  .fh-main {
+    padding: 16px 16px 0;
+  }
+
+  .fh-window .ss-window__title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+  }
+
+  .fh-tools {
+    display: flex;
+    gap: 8px;
+  }
+
+  .fh-search {
+    box-shadow: inset 0 0 0 1px var(--ss-line);
+  }
+
+  .fh-table {
+    overflow: hidden;
+    border: 1px solid var(--ss-line);
+    border-radius: 12px;
+  }
+
+  .fh-row {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr) 108px 72px 44px;
+    align-items: center;
+    gap: 16px;
+    height: 44px;
+    padding: 0 16px;
+    border-top: 1px solid var(--ss-line-faint);
+    /* Pushed down as the new row opens: a layer keeps text with its box */
+    will-change: transform;
+  }
+
+  /* Every cell centers its own line, so mixed text and pills share one axis */
+  .fh-row > * {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .fh-row > .fh-pill {
+    display: inline-flex;
+  }
+
+  .fh-row--head {
+    height: 36px;
+    border-top: 0;
+    background: color-mix(in oklch, var(--ss-canvas) 60%, transparent);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ss-text-faint);
+  }
+
+  .fh-row--new {
+    background: var(--fwd-row-new);
+  }
+
+  .fh-to {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ss-text-strong);
+  }
+
+  .fh-to--past {
+    font-weight: 400;
+    color: var(--ss-text);
+  }
+
+  .fh-subject,
+  .fh-opened,
+  .fh-time {
+    font-size: 12.5px;
+    color: var(--ss-text);
+  }
+
+  .fh-dash {
+    font-size: 12.5px;
+    color: var(--ss-text-faint);
+  }
+
+  /* Fwd's status pills: a tinted pill, a dot, the word in the status color */
+  .fh-pill {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 10px 0 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .fh-pill__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .fh-pill__bar {
+    background: currentColor;
+    opacity: 0.3;
+  }
+
+  .fh-pill[data-status='processing'] { background: var(--fwd-blue-soft); color: var(--fwd-blue); }
+  .fh-pill[data-status='completed'] { background: var(--fwd-green-soft); color: var(--fwd-green); }
+  .fh-pill[data-status='bounced'] { background: var(--fwd-orange-soft); color: var(--fwd-orange); }
+
+  /* The kit's Badge, in the pill's colors; the tone eases on the same pill */
+  .fh-pill--real {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* ---- The terminal: straddles the window's left edge, over its sidebar ---- */
+
+  .fh-term {
+    position: absolute;
+    z-index: 2;
+    top: 212px;
+    left: var(--gutter);
+    width: 360px;
+    /* A fixed size, as a real terminal window has: output fills it, never
+       resizes it */
+    height: 178px;
+    --ss-term-bg: #1c1b19;
+    --ss-term-path: oklch(0.72 0.12 45);
+    --ss-term-sigil: oklch(0.72 0.12 45);
+  }
+
+  .fh-term__body.ss-term {
+    gap: 0;
+    padding: 2px 16px 16px;
+    font-size: 11px;
+    color: #a3a19b;
+  }
+
+  .fh-term .ss-term__cmd {
+    color: #f1efe9;
+  }
+
+  .fh-term__out {
+    margin-top: 6px;
+  }
+
+  .fh-json {
+    margin-bottom: 8px;
+    white-space: pre;
+  }
+
+  .fh-json__key { color: #c9c6bd; }
+  .fh-json__lit { color: #e0b07a; }
+  .fh-json__str { color: #a3a19b; }
+  .fh-json__ok { color: #86efac; }
+
+  /* ---- Compact: no sidebar, the table cut to To, Status and Opened; the
+     terminal across the foot, over filler rows ---- */
+
+  & .ss-stage[data-layout='compact'] {
+    --gutter: 16px;
+  }
+
+  & .ss-stage[data-layout='compact'] .fh-mask {
+    mask-image: linear-gradient(to bottom, #000 66%, transparent 98%);
+  }
+
+  & .ss-stage[data-layout='compact'] .fh-window {
+    left: var(--gutter);
+    right: auto;
+    width: 392px;
+    height: 420px;
+  }
+
+  & .ss-stage[data-layout='compact'] .fh-main {
+    /* The window runs past the stage's right edge; content stops a gutter
+       short of what is visible */
+    padding: 12px calc(12px + 50px) 0 12px;
+  }
+
+  & .ss-stage[data-layout='compact'] .fh-row {
+    grid-template-columns: minmax(0, 1fr) 100px 58px;
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  & .ss-stage[data-layout='compact'] .fh-cell--subject,
+  & .ss-stage[data-layout='compact'] .fh-cell--time {
+    display: none;
+  }
+
+  & .ss-stage[data-layout='compact'] .fh-term {
+    top: auto;
+    bottom: var(--gutter);
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    height: 128px;
+    /* Tight enough to stay inside the 16px gutter: never clipped by the stage */
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07), 0 8px 14px -8px rgb(0 0 0 / 0.35);
+  }
+
+  & .ss-stage[data-layout='compact'] .fh-window {
+    box-shadow: 0 0 0 1px oklch(0.3 0.02 95 / 0.08), 0 8px 14px -8px oklch(0.35 0.04 60 / 0.2);
+  }
+
+  & .ss-stage[data-layout='compact'] .fh-term__body.ss-term {
+    padding: 2px 14px 14px;
+    font-size: 10.5px;
+  }
+}

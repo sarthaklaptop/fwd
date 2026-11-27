@@ -43,7 +43,7 @@ export default function DocsPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="group relative p-6 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/5 to-purple-500/5 hover:border-primary/50 transition-colors"
+              className="group relative p-6 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10 hover:border-primary/50 transition-colors"
             >
               <div className="flex items-center justify-between">
                 <div>
@@ -105,7 +105,7 @@ export default function DocsPage() {
       {/* CTA */}
       <section className="py-12">
         <div className="mx-auto max-w-5xl px-6">
-          <div className="bg-gradient-to-br from-primary/10 to-purple-500/10 rounded-2xl p-8 text-center border border-primary/20">
+          <div className="bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl p-8 text-center border border-primary/20">
             <h2 className="text-2xl font-bold mb-3">Need help?</h2>
             <p className="text-muted-foreground mb-6 max-w-lg mx-auto">
               Can&apos;t find what you&apos;re looking for? Reach out and we&apos;ll help you get started.

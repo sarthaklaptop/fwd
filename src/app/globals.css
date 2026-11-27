@@ -36,6 +36,10 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --tile: oklch(0.955 0.009 92);
+  --ink: oklch(0.26 0.02 96);
+  --ink-2: oklch(0.5 0.014 97);
+  --hairline: oklch(0.3 0.02 95 / 0.09);
   --radius: 0.5rem;
   --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
   --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
@@ -72,6 +76,10 @@
   --chart-3: oklch(0.2130 0.0078 95.4245);
   --chart-4: oklch(0.3074 0.0516 289.3230);
   --chart-5: oklch(0.5608 0.1348 42.0584);
+  --tile: oklch(0.3 0.004 106);
+  --ink: oklch(0.95 0.006 95);
+  --ink-2: oklch(0.74 0.012 97);
+  --hairline: oklch(1 0 0 / 0.09);
   --sidebar: oklch(0.2357 0.0024 67.7077);
   --sidebar-foreground: oklch(0.8074 0.0142 93.0137);
   --sidebar-primary: oklch(0.3250 0 0);
@@ -87,6 +95,10 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-tile: var(--tile);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-hairline: var(--hairline);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
@@ -152,6 +164,15 @@ body {
 *::before,
 *::after {
   transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Stageshow illustrations (src/components/stageshow) time their own motion:
+   hand the transitions above back to the kit's layered CSS inside a stage */
+.ss-stage,
+.ss-stage *,
+.ss-stage *::before,
+.ss-stage *::after {
+  transition: revert-layer;
 }
 
 /* Font Hierarchy */
@@ -227,14 +248,12 @@ h6 {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-/* Gradient text */
+/* Brand text: the wordmark and accent headings, in the primary color
+   (formerly an orange-to-purple gradient; the class name is kept so every
+   use picks this up) */
 .gradient-text {
   display: inline-block;
-  background: linear-gradient(135deg, #c2410c 0%, #9333ea 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: var(--primary);
 }
 
 /* Custom Scrollbar - Light Mode */
